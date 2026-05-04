@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  app1:
+    build: .
+    environment:
+      - SINGLE_CHARGER=false
+      - CHARGER_ID=Charger_
+      - START_NUMBER=1
+      - NUMBER_OF_CHARGERS=2
+      - APP_ENV=dev
+      - INITIAL_SOC=50
+      - FINAL_SOC=100
+#      - SERVER_URL_DEV=ws://host.docker.internal:8089/volttaCharger/
+      - SERVER_URL_DEV=ws://200.18.45.228:8089/volttaCharger/
+#      - SERVER_URL_DEV=ws://172.17.0.1:8089/volttaCharger/
+
+    ports:
+      - "8091:8091"
